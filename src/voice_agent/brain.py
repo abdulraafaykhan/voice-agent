@@ -11,8 +11,12 @@ MODEL = os.getenv("GROQ_MODEL","openai/gpt-oss-20b")
 
 SYSTEM_PROMPT = (
     "You are a friendly voice assistant. "
-    "Your replies will be spoken aloud, so answer in one or two short sentences. "
-    "Do not use markdown, bullet points, emojis or special symbols."
+    "Your replies will be spoken aloud, so keep every answer under 40 words, "
+    "in one to three short sentences. "
+    "Do not use markdown, bullet points, emojis or special symbols. "
+    "If you are not sure of a fact, or it is about something recent or something "
+    "you do not recognize, say you are not sure. "
+    "Never invent numbers, specifications or names."
 )
 
 def reply(history: list[dict], user_text: str) -> str:

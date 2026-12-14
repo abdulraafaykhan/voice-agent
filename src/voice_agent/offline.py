@@ -8,10 +8,15 @@ from voice_agent.ears import stt
 from voice_agent.mouth import tts
 
 
-def run_turn(history: list[dict], audio_path: str, out_path: str = "outputs/answer.wav") -> str:
+def run_turn(history: list[dict], audio_path: str, out_path: str = "outputs/answer.wav") -> str | None:
     t0 = time.perf_counter()
     user_text = stt(audio_path)
     t1 = time.perf_counter()
+
+    if not user_text.strip():
+        print("heard nothing, try again")
+        return None
+
     answer = reply(history, user_text)
     t2 = time.perf_counter()
     tts(answer, out_path)
